@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Colores base */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    
+    /* Colores de tarjetas */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    
+    /* Color primario - Azul sindical (basado en FDTEULP) */
+    --primary: 214 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Color secundario - Dorado sindical */
+    --secondary: 45 100% 51%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    
+    /* Colores de acento */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 214 100% 95%;
+    --accent-foreground: 214 100% 35%;
+    
+    /* Color destructivo - Rojo sindical */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Bordes e inputs */
+    --border: 214 100% 90%;
+    --input: 214 100% 90%;
+    --ring: 214 100% 35%;
+    
+    /* Radio de bordes */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Colores base modo oscuro */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    /* Colores de tarjetas modo oscuro */
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Color primario modo oscuro - Azul más brillante */
+    --primary: 214 100% 60%;
+    --primary-foreground: 222.2 84% 4.9%;
+    
+    /* Color secundario modo oscuro - Dorado más suave */
+    --secondary: 45 100% 45%;
+    --secondary-foreground: 210 40% 98%;
+    
+    /* Colores de acento modo oscuro */
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 214 100% 20%;
+    --accent-foreground: 214 100% 80%;
+    
+    /* Color destructivo modo oscuro */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    
+    /* Bordes e inputs modo oscuro */
+    --border: 214 100% 20%;
+    --input: 214 100% 20%;
+    --ring: 214 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Colores institucionales adicionales */
+@layer utilities {
+  .color-sindical-blue {
+    color: hsl(214 100% 35%);
+  }
+  
+  .color-sindical-gold {
+    color: hsl(45 100% 51%);
+  }
+  
+  .color-sindical-red {
+    color: hsl(0 84% 60%);
+  }
+  
+  .bg-sindical-blue {
+    background-color: hsl(214 100% 35%);
+  }
+  
+  .bg-sindical-gold {
+    background-color: hsl(45 100% 51%);
+  }
+  
+  .bg-sindical-red {
+    background-color: hsl(0 84% 60%);
+  }
+  
+  .gradient-sindical {
+    background: linear-gradient(135deg, hsl(214 100% 35%) 0%, hsl(45 100% 51%) 100%);
+  }
+  
+  .gradient-sindical-reverse {
+    background: linear-gradient(135deg, hsl(45 100% 51%) 0%, hsl(214 100% 35%) 100%);
+  }
+
+  .group-admin{
+    @apply w-full bg-black/10 m-2 p-2 bottom-1 shadow-lg ring-1 ring-border;
+  }
+
+  .icon-close{
+    @apply absolute top-2 right-2 text-lg font-bold text-gray-500 hover:text-gray-800;
+  }
+  .form-modal{
+    @apply inset-0 z-50 items-center bg-black/40 py-24 sm:py-32 bg-gradient-to-b from-secondary/20 to-background flex flex-wrap gap-4 mb-10 justify-center;
+  }
+  .form-modal-group{
+    @apply relative overflow-hidden rounded-2xl bg-background p-8 shadow-lg ring-1 ring-border hover:shadow-xl transition-all duration-300 border-t-4 border-t-primary/20;
+  }
+  .form-title{
+    @apply text-2xl font-extrabold text-primary drop-shadow-lg;
+    text-align: left;
+  }
+  @media (max-width: 640px) {
+    .form-title {
+      font-size: 1.25rem; /* text-xl para móviles */
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
+      max-width: 100vw;
+      text-align: center;
+    }
+  }
+  .form-label{
+    @apply block text-sm text-muted-foreground font-medium min-w-[350px];
+  }
+  .form-text-icon{
+    @apply absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400;
+  }
+  .form-text {
+    @apply border border-border rounded px-3 py-2 shadow-sm focus:border-primary focus:outline-none w-full bg-background text-foreground;
+  }
+  
+
+
+  .list-respon{
+    @apply overflow-x-auto shadow-lg border bg-gradient-to-br from-primary/5 to-secondary/10;
+  }
+  .list-table{
+    @apply min-w-full divide-y overflow-hidden shadow-md border border-accent/30;
+    /* Para que el borde redondeado se aplique bien */
+  }
+  .list-head{
+    @apply px-2 py-2 text-base font-bold uppercase text-left text-primary bg-accent/80 drop-shadow-sm tracking-wide;
+    /* Encabezado más grande y marcado */
+  }
+  .list-body-tr{
+    @apply transition-colors duration-200 even:bg-muted/40 odd:bg-background/80 border-b border-accent/20 last:border-0 hover:bg-accent/30 ;
+    /* Hover suave y filas alternas */
+  }
+  .list-body-td{
+    @apply px-2 py-2 text-sm align-middle group-hover:font-semibold transition-all duration-200;
+    /* Padding generoso y transición */
+  }
+  .asset-reg{
+    @apply px-2 py-1 rounded-full text-xs;
+  }
+  .asset-on{
+    @apply bg-green-100 text-green-800;
+  }
+  .asset-on{
+    @apply bg-red-100 text-red-800;
+  }
+}

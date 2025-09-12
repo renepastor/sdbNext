@@ -24,7 +24,7 @@ export default function AuthForm() {
     const { error, data } = await supabase.auth.signInWithPassword({ email, password })
     setLoading(false)
     if (error) return alert(error.message)
-    location.href = '/promp'
+    location.href = '/home'
   }
 
   async function signInWith(provider: 'google' | 'github') {
